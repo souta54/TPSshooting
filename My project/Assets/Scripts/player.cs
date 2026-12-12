@@ -1,4 +1,3 @@
-using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -23,7 +22,7 @@ public class player : MonoBehaviour
     void Awake()
     {
        controller = GetComponent<CharacterController>();
-        moveAction = InputSystem.actions.FindAction("Playe/Move");
+        moveAction = InputSystem.actions.FindAction("Player/Move");
         if (cameraTransform == null && Camera.main != null)
         {
             cameraTransform = Camera.main.transform;
@@ -50,11 +49,6 @@ public class player : MonoBehaviour
             moveAction.Disable();
         }
 
-    }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
     }
 
     // Update is called once per frame

@@ -3,8 +3,24 @@
   "WorkspaceRootPath": "C:\\Users\\ktc\\Documents\\unity\\ISHIKURASOUTA\\TPSshooting\\My project\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{32C3BDE6-E125-3128-82C1-25D0441455A3}|Assembly-CSharp.csproj|c:\\users\\ktc\\documents\\unity\\ishikurasouta\\tpsshooting\\my project\\assets\\scripts\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{32C3BDE6-E125-3128-82C1-25D0441455A3}|Assembly-CSharp.csproj|c:\\users\\ktc\\documents\\unity\\ishikurasouta\\tpsshooting\\my project\\assets\\scripts\\enemi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32C3BDE6-E125-3128-82C1-25D0441455A3}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\enemi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{32C3BDE6-E125-3128-82C1-25D0441455A3}|Assembly-CSharp.csproj|C:\\Users\\ktc\\Documents\\unity\\ISHIKURASOUTA\\TPSshooting\\My project\\assets\\scripts\\playershooter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32C3BDE6-E125-3128-82C1-25D0441455A3}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playershooter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{32C3BDE6-E125-3128-82C1-25D0441455A3}|Assembly-CSharp.csproj|C:\\Users\\ktc\\Documents\\unity\\ISHIKURASOUTA\\TPSshooting\\My project\\assets\\scripts\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{32C3BDE6-E125-3128-82C1-25D0441455A3}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{32C3BDE6-E125-3128-82C1-25D0441455A3}|Assembly-CSharp.csproj|C:\\Users\\ktc\\Documents\\unity\\ISHIKURASOUTA\\TPSshooting\\My project\\assets\\scripts\\target.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32C3BDE6-E125-3128-82C1-25D0441455A3}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\target.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{32C3BDE6-E125-3128-82C1-25D0441455A3}|Assembly-CSharp.csproj|C:\\Users\\ktc\\Documents\\unity\\ISHIKURASOUTA\\TPSshooting\\My project\\assets\\scripts\\tpscamera.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32C3BDE6-E125-3128-82C1-25D0441455A3}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\tpscamera.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -19,15 +35,64 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "Enemi.cs",
+              "DocumentMoniker": "C:\\Users\\ktc\\Documents\\unity\\ISHIKURASOUTA\\TPSshooting\\My project\\Assets\\Scripts\\Enemi.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Enemi.cs",
+              "ToolTip": "C:\\Users\\ktc\\Documents\\unity\\ISHIKURASOUTA\\TPSshooting\\My project\\Assets\\Scripts\\Enemi.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Enemi.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAADwvwMAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T06:34:32.941Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PlayerShooter.cs",
+              "DocumentMoniker": "C:\\Users\\ktc\\Documents\\unity\\ISHIKURASOUTA\\TPSshooting\\My project\\Assets\\Scripts\\PlayerShooter.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerShooter.cs",
+              "ToolTip": "C:\\Users\\ktc\\Documents\\unity\\ISHIKURASOUTA\\TPSshooting\\My project\\Assets\\Scripts\\PlayerShooter.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PlayerShooter.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAAABgAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T05:16:30.868Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Target.cs",
+              "DocumentMoniker": "C:\\Users\\ktc\\Documents\\unity\\ISHIKURASOUTA\\TPSshooting\\My project\\Assets\\Scripts\\Target.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Target.cs",
+              "ToolTip": "C:\\Users\\ktc\\Documents\\unity\\ISHIKURASOUTA\\TPSshooting\\My project\\Assets\\Scripts\\Target.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Target.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T05:10:52.588Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "TpsCamera.cs",
+              "DocumentMoniker": "C:\\Users\\ktc\\Documents\\unity\\ISHIKURASOUTA\\TPSshooting\\My project\\Assets\\Scripts\\TpsCamera.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\TpsCamera.cs",
+              "ToolTip": "C:\\Users\\ktc\\Documents\\unity\\ISHIKURASOUTA\\TPSshooting\\My project\\Assets\\Scripts\\TpsCamera.cs",
+              "RelativeToolTip": "Assets\\Scripts\\TpsCamera.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAUwFYAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T06:56:48.719Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "player.cs",
               "DocumentMoniker": "C:\\Users\\ktc\\Documents\\unity\\ISHIKURASOUTA\\TPSshooting\\My project\\Assets\\Scripts\\player.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\player.cs",
               "ToolTip": "C:\\Users\\ktc\\Documents\\unity\\ISHIKURASOUTA\\TPSshooting\\My project\\Assets\\Scripts\\player.cs",
               "RelativeToolTip": "Assets\\Scripts\\player.cs",
-              "ViewState": "AgIAADwAAAAAAAAAAAAzwBQAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-05T06:11:30.68Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-05T06:11:30.68Z"
             }
           ]
         }
