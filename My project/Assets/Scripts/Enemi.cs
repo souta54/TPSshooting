@@ -16,7 +16,7 @@ public class Enemi : MonoBehaviour
     [Header("UŒ‚--•à‚­ƒXƒs[ƒh")]
     [SerializeField] public float attackSpeed = 1f;
     [Header("UŒ‚[[‘¬“x")]
-    [SerializeField] public float attackRate = 1f;
+    [SerializeField] public float attackRate = 0f;
     [Header("UŒ‚‘ÎÛ")]
     [SerializeField] public GameObject target;
     [Header("õ“G”ÍˆÍ")]
@@ -24,7 +24,10 @@ public class Enemi : MonoBehaviour
     [Header("UŒ‚”ÍˆÍ")]
     [SerializeField] public float attackRange = 8f;
     private NavMeshAgent agent;
+    [SerializeField] private GameObject bulletPrefab;
+    [SerializeField] private Transform firePoint;
     public float destance;
+    private float nextFireTime = 0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -49,17 +52,34 @@ public class Enemi : MonoBehaviour
         {
             agent.speed = attackSpeed;
             transform.LookAt(target.transform.position);
+            if(Time.time >= nextFireTime)
+            {
+                Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+                nextFireTime = Time.time + attackRate;
+            }
         }
         else if(destance <= detectionRange)
         {
             agent.speed = chaseSpeed;
             agent.SetDestination(target.transform.position);
+
+            
         }
         else
         {
             if (isPatrol == true)
             {
-                agent.speed = patrolSpeed;
+                if(!agent.pathPending && agent.remainingDistance <= 1.5f)
+                {
+                    Vector3 cv = Random.insideUnitSphere * patrolRange + transform.position;
+                    NavMeshHit hit = new NavMeshHit();
+                    if(NavMesh.SamplePosition(cv, out hit, patrolRange, NavMesh.AllAreas))
+                    {
+                        agent.SetDestination(hit.position);
+                        Debug.Log("ŽŸ‚Ì–Ú“I’n:" + hit.position);
+                    }
+                    agent.speed = patrolSpeed;
+                }
             }
             if (isPatrol == false)
             {

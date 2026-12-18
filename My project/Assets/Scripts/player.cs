@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class player : MonoBehaviour
 {
@@ -13,11 +15,25 @@ public class player : MonoBehaviour
     [SerializeField] Transform cameraTransform;
     [Header("アニメーター（子オブジェクトモデルから自動取得も可）")]
     [SerializeField] Animator animator;
+    [Header("プレイヤーのHP")]
+    [SerializeField] float Hp = 5;
+    [Header("プレイヤーの最大HP")]
+    [SerializeField] float Max_Hp = 5;
+    [SerializeField] Image[] hearts;
+    [SerializeField] GameObject gameOverPanel;
 
     CharacterController controller; //キャラの当たり判定と移動を扱う変数
     InputAction moveAction;//移動入力
     Vector2 moveInput; //今の移動入力値
     float verticalVelocity;//上下方向の速度（重力用）
+
+    void Start()
+    {
+        Hp = Max_Hp;
+        Time.timeScale = 1f;
+        gameOverPanel.SetActive(false);
+        
+    }
 
     void Awake()
     {
@@ -92,5 +108,44 @@ public class player : MonoBehaviour
         {
             animator.SetFloat("Speed", moveDir.magnitude, 0.1f, Time.deltaTime);
         }
+    }
+    public void TakeDamage(int damage)
+    {
+        Hp -= damage;
+        for (int i = 0; i < hearts.Length; i++)
+        {
+            if (i < Hp)
+            {
+                hearts[i].enabled = true;
+            }
+            else
+            {
+                hearts[i].enabled = false;
+            }
+        }
+
+
+                Debug.Log("残りHP: " + Hp);
+        if(Hp <= 0f)
+        {
+            Debug.Log("やられた！");
+            gameOverPanel.SetActive(true);
+            Time.timeScale = 0f;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+        
+    }
+
+    public void RetryGame()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void QuitGame()
+    {
+        Application.Quit();
+
     }
 }
