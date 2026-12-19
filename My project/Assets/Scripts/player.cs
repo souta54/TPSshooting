@@ -21,6 +21,12 @@ public class player : MonoBehaviour
     [SerializeField] float Max_Hp = 5;
     [SerializeField] Image[] hearts;
     [SerializeField] GameObject gameOverPanel;
+    public int clearKillCount = 3;
+    private int currentKillCount = 0;
+    public GameObject gameClearPanel;
+    [Header("SE（効果音）")]
+    [SerializeField] private AudioClip shootSE; // 鳴らしたい音声ファイルを入れる枠
+    private AudioSource audioSource;
 
     CharacterController controller; //キャラの当たり判定と移動を扱う変数
     InputAction moveAction;//移動入力
@@ -32,7 +38,7 @@ public class player : MonoBehaviour
         Hp = Max_Hp;
         Time.timeScale = 1f;
         gameOverPanel.SetActive(false);
-        
+        audioSource = GetComponent<AudioSource>();
     }
 
     void Awake()
@@ -111,6 +117,7 @@ public class player : MonoBehaviour
     }
     public void TakeDamage(int damage)
     {
+        Debug.Log("ダメージを受けた！残りHP: " + Hp);
         Hp -= damage;
         for (int i = 0; i < hearts.Length; i++)
         {
@@ -145,7 +152,31 @@ public class player : MonoBehaviour
 
     public void QuitGame()
     {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
         Application.Quit();
+#endif
+    }
 
+    public void AddKillCount()
+    {
+        currentKillCount++;
+        if (currentKillCount >= clearKillCount)
+        {
+            GameClear();
+        }
+    }
+
+    void GameClear()
+    {
+        if(gameClearPanel != null)
+        {
+            gameClearPanel.SetActive(true);
+        }
+
+        Time.timeScale = 0f;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 }

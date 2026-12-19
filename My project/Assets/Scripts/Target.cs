@@ -17,6 +17,11 @@ public class Target : MonoBehaviour
         currentHp -= damage;
         if(currentHp <= 0)
         {
+            player playerScript = FindObjectOfType<player>();
+            if(playerScript != null)
+            {
+                playerScript.AddKillCount();
+            }
             gameObject.SetActive(false);
         }
     }

@@ -28,6 +28,12 @@ public class Enemi : MonoBehaviour
     [SerializeField] private Transform firePoint;
     public float destance;
     private float nextFireTime = 0f;
+    private Animator anim;
+    private float waitTimer = 0f;
+    [SerializeField] private float patrolWaitTime = 2f;
+    [Header("SE（効果音）")]
+    [SerializeField] private AudioClip shootSE; // 鳴らしたい音声ファイルを入れる枠
+    private AudioSource audioSource;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,44 +47,65 @@ public class Enemi : MonoBehaviour
         {
             agent.speed = 0f;
         }
-
+        anim = GetComponentInChildren<Animator>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
     void Update()
     {
         destance = Vector3.Distance(target.transform.position, transform.position);
-        if (destance <= attackRange)
+        if (destance <= attackRange && CanSeePlayer())
         {
             agent.speed = attackSpeed;
             transform.LookAt(target.transform.position);
             if(Time.time >= nextFireTime)
             {
                 Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+
+                if (shootSE != null && audioSource != null)
+                {
+                    audioSource.PlayOneShot(shootSE);
+                }
+
                 nextFireTime = Time.time + attackRate;
             }
+            anim.SetBool("IsShooting", true);
         }
-        else if(destance <= detectionRange)
+        else if(destance <= detectionRange && CanSeePlayer())
         {
             agent.speed = chaseSpeed;
             agent.SetDestination(target.transform.position);
+            anim.SetBool("IsShooting", false);
 
-            
+
         }
         else
         {
+            anim.SetBool("IsShooting", false);
+
             if (isPatrol == true)
             {
-                if(!agent.pathPending && agent.remainingDistance <= 1.5f)
+                if (!agent.pathPending && agent.remainingDistance <= 0.5f)
                 {
-                    Vector3 cv = Random.insideUnitSphere * patrolRange + transform.position;
-                    NavMeshHit hit = new NavMeshHit();
-                    if(NavMesh.SamplePosition(cv, out hit, patrolRange, NavMesh.AllAreas))
+                    waitTimer += Time.deltaTime;
+                    if (waitTimer >= patrolWaitTime)
                     {
-                        agent.SetDestination(hit.position);
-                        Debug.Log("次の目的地:" + hit.position);
+                        waitTimer = 0f;
+
+                        // onUnitSphere を使って「今いる場所からしっかり離れた位置」を選ぶ
+                        Vector3 randomDir = Random.onUnitSphere * patrolRange;
+                        randomDir.y = 0f; // 高さは変えない
+                        Vector3 cv = transform.position + randomDir;
+
+                        NavMeshHit hit;
+                        if (NavMesh.SamplePosition(cv, out hit, patrolRange, NavMesh.AllAreas))
+                        {
+                            agent.SetDestination(hit.position);
+                            Debug.Log("次の目的地:" + hit.position);
+                        }
+                        agent.speed = patrolSpeed;
                     }
-                    agent.speed = patrolSpeed;
                 }
             }
             if (isPatrol == false)
@@ -87,6 +114,20 @@ public class Enemi : MonoBehaviour
                 agent.SetDestination(transform.position);
             }
         }
+        anim.SetFloat("Speed", agent.velocity.magnitude);
+    }
 
+    bool CanSeePlayer()
+    {
+        Vector3 direction = target.transform.position - firePoint.position;
+        Ray ray = new Ray(firePoint.position, direction);
+        if(Physics.Raycast(ray, out RaycastHit hit, detectionRange))
+        {
+            if(hit.collider.gameObject == target)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 }
